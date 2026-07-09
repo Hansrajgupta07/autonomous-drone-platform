@@ -1,0 +1,47 @@
+# ArduCopter parameter file - Medical Delivery Drone (Team GSRACERS)
+# Import in Mission Planner: CONFIG > Full Parameter List > Load from file.
+# Frame: X quadcopter, Pixhawk 2.4.8, ArduCopter 4.5.x
+#
+# These are STARTING values derived from the report specs. Re-tune on the bench.
+# Format: NAME,VALUE
+
+FRAME_CLASS,1
+FRAME_TYPE,1
+
+# --- Battery (3S 4500 mAh) ---
+BATT_CAPACITY,4500
+BATT_MONITOR,4
+MOT_BAT_VOLT_MAX,12.6
+MOT_BAT_VOLT_MIN,10.5
+
+# --- Rate PIDs (roll/pitch/yaw) ---
+ATC_RAT_RLL_P,0.15
+ATC_RAT_RLL_I,0.20
+ATC_RAT_RLL_D,0.003
+ATC_RAT_PIT_P,0.15
+ATC_RAT_PIT_I,0.20
+ATC_RAT_PIT_D,0.003
+ATC_RAT_YAW_P,0.20
+ATC_RAT_YAW_I,0.10
+ATC_RAT_YAW_D,0.0
+
+# --- Attitude PIDs ---
+ATC_ANG_RLL_P,6.5
+ATC_ANG_PIT_P,6.5
+ATC_ANG_YAW_P,2.8
+
+# --- Position / altitude ---
+PSC_POSXY_P,0.95
+PSC_VELXY_P,0.18
+PSC_VELXY_I,0.40
+PSC_POSZ_P,1.0
+PSC_VELZ_P,0.20
+
+# --- Geofence (safety, per report) ---
+FENCE_ENABLE,1
+FENCE_TYPE,3
+FENCE_ALT_MAX,50
+FENCE_RADIUS,150
+
+# --- Return to launch ---
+RTL_ALT,1500

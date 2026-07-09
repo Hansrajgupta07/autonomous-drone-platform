@@ -1,0 +1,6 @@
+# Core (laptop): planner + performance model + tests
+pytest>=7.0
+
+# Companion computer only (Raspberry Pi 4B) — install on the drone:
+#   pip install pymavlink pyzbar picamera2 RPi.GPIO
+# (picamera2 / RPi.GPIO ship with Raspberry Pi OS; pyzbar needs libzbar0)

@@ -1,0 +1,37 @@
+# PX4 / ArduPilot PID tuning parameters
+# Source: Section 15 "PID Tuning for Quadcopter Stability" of the design report.
+#
+# The report names the PX4 parameter groups but does not publish final gain
+# values (they are tuned on the bench/first flights). The placeholder values
+# below are conservative PX4 defaults for a ~1.7 kg quadcopter and MUST be
+# refined during tuning. Replace `null` / defaults with your logged values.
+
+# 1. Rate controller (angular velocity control)
+rate_controller:
+  roll:    { MC_ROLLRATE_P: 0.15,  MC_ROLLRATE_I: 0.20,  MC_ROLLRATE_D: 0.003 }
+  pitch:   { MC_PITCHRATE_P: 0.15, MC_PITCHRATE_I: 0.20, MC_PITCHRATE_D: 0.003 }
+  yaw:     { MC_YAWRATE_P: 0.20,   MC_YAWRATE_I: 0.10,   MC_YAWRATE_D: 0.0 }
+
+# 2. Attitude controller (orientation stability)
+attitude_controller:
+  roll:  { MC_ROLL_P: 6.5 }
+  pitch: { MC_PITCH_P: 6.5 }
+  yaw:   { MC_YAW_P: 2.8 }
+
+# 3. Position controller (navigation & altitude management)
+position_controller:
+  altitude_hold:
+    MPC_Z_P: 1.0
+    MPC_Z_VEL_P: 0.2
+    MPC_Z_VEL_I: 0.4
+    MPC_Z_VEL_D: 0.0
+  position_hold:
+    MPC_XY_P: 0.95
+    MPC_XY_VEL_P: 0.18
+    MPC_XY_VEL_I: 0.4
+    MPC_XY_VEL_D: 0.0
+
+notes: >
+  Tune the rate loops first (roll/pitch/yaw), then attitude, then position.
+  Log with Mission Planner / QGroundControl and iterate. Watch propulsion
+  temperatures per the report's pre-flight safety checks.
